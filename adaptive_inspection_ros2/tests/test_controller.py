@@ -17,12 +17,18 @@ def test_bad_quality_slows():
     assert AdaptiveController().decide(q(False), d(0.9)) == "SLOW DOWN"
 
 
-def test_high_confidence_stops_and_changes_view():
-    assert AdaptiveController().decide(q(True), d(0.9)) == "STOP + CHANGE VIEW"
+def test_high_confidence_alternates_turn_and_holds():
+    ctrl = AdaptiveController()
+    assert ctrl.decide(q(True), d(0.9)) == "TURN LEFT"
+    # Holds turn for 4 cycles
+    for _ in range(4):
+        assert ctrl.decide(q(True), d(0.9)) == "TURN LEFT"
+    # Next high-confidence trigger alternates to TURN RIGHT
+    assert ctrl.decide(q(True), d(0.9)) == "TURN RIGHT"
 
 
-def test_medium_confidence_stops_and_moves_closer():
-    assert AdaptiveController().decide(q(True), d(0.4)) == "STOP + MOVE CLOSER"
+def test_medium_confidence_slows_down():
+    assert AdaptiveController().decide(q(True), d(0.55)) == "SLOW DOWN"
 
 
 def test_low_confidence_runs_normal():

@@ -107,13 +107,12 @@ ros2 launch adaptive_inspection_ros2 inspection.launch.py
 
 The inspection node publishes:
 
-- `NORMAL SPEED` when quality is acceptable and defect confidence is below the low threshold.
-- `SLOW DOWN` when image quality is poor.
-- `STOP + MOVE CLOSER` for medium defect confidence.
-- `STOP + CHANGE VIEW` for high defect confidence.
+- `NORMAL SPEED` when quality is acceptable and defect confidence is below the low threshold (`0.45`).
+- `SLOW DOWN` when image quality is poor or defect confidence is medium (`0.45`–`0.79`).
+- `TURN LEFT` / `TURN RIGHT` (alternating) for high defect confidence (`>= 0.80`).
 - `NO FRAME` if the camera does not return a frame.
 
-The motor node maps both stop actions and `NO FRAME` to a physical motor stop.
+The motor node maps `NO FRAME` and `STOP` to a physical motor stop, and applies LiDAR safety overrides (`/inspection/lidar_override`) when active.
 
 ## Software-only testing
 
