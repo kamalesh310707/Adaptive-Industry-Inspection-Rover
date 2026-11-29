@@ -1,0 +1,19 @@
+JETSON NANO PHYSICAL PIN WIRING
+
+L298N-style dual H-bridge / 4-wheel chassis:
+
+Pin 32 -> ENA / Left PWM
+Pin 11 -> IN1 / Left direction
+Pin 13 -> IN2 / Left direction
+
+Pin 33 -> ENB / Right PWM
+Pin 15 -> IN3 / Right direction
+Pin 29 -> IN4 / Right direction
+
+Jetson GND -> Motor driver GND
+External motor battery -> Motor driver motor power input
+
+The Jetson must NOT power the motors from its 5V rail.
+For a four-wheel chassis, connect the two left motors to the left driver channel
+and the two right motors to the right driver channel only if the driver and motor
+current ratings are sufficient.

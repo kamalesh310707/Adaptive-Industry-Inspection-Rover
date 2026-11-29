@@ -1,0 +1,32 @@
+# ============================================================
+# Jetson Nano (JetPack 4.6 / L4T R32 / Python 3.6) dependencies
+# ============================================================
+# CRITICAL – dependency clash rules:
+#
+# 1. DO NOT  pip3 install opencv-python  or  opencv-python-headless
+#    JetPack already ships a working OpenCV (with CUDA).  Pip
+#    wheels overwrite it and break camera / GUI support.
+#    Always:  import cv2   (system package)
+#
+# 2. DO NOT  pip3 install numpy  if system numpy is already present
+#    and works.  If you must, pin:  numpy==1.19.5
+#
+# 3. onnxruntime – use the official aarch64 wheel OR build from source.
+#    For JetPack 4.6:
+#      pip3 install onnxruntime==1.10.0
+#    (or newer aarch64 wheel if available for your Python)
+#
+# 4. Jetson.GPIO – install the NVIDIA package that matches your JetPack,
+#    not a random PyPI version.
+#
+# 5. pyrealsense2 – only if you use RealSense (USE_WEBCAM=False).
+#    Install the Jetson-compatible build from Intel / librealsense.
+#
+# Safe pip installs (run after the system packages are OK):
+# ------------------------------------------------------------
+numpy==1.19.5
+onnxruntime==1.10.0
+websocket-client==1.2.3
+websockets==9.1
+# requests is optional (legacy HTTP client removed; WS used instead)
+# ------------------------------------------------------------

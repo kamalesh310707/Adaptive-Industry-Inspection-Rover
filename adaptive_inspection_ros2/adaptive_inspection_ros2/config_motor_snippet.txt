@@ -1,0 +1,10 @@
+# Paste these values into config.py motor section:
+LEFT_PWM_PIN = 32
+RIGHT_PWM_PIN = 33
+LEFT_IN1_PIN = 11
+LEFT_IN2_PIN = 13
+RIGHT_IN1_PIN = 15
+RIGHT_IN2_PIN = 29
+NORMAL_SPEED = 55.0
+SLOW_SPEED = 30.0
+STOP_SPEED = 0.0

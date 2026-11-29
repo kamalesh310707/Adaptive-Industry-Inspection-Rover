@@ -1,0 +1,33 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parents[1]))
+
+from adaptive_inspection_ros2.controller import AdaptiveController
+
+
+def q(good):
+    return {"is_good": good}
+
+
+def d(conf):
+    return {"max_confidence": conf}
+
+
+def test_bad_quality_slows():
+    assert AdaptiveController().decide(q(False), d(0.9)) == "SLOW DOWN"
+
+
+def test_high_confidence_stops_and_changes_view():
+    assert AdaptiveController().decide(q(True), d(0.9)) == "STOP + CHANGE VIEW"
+
+
+def test_medium_confidence_stops_and_moves_closer():
+    assert AdaptiveController().decide(q(True), d(0.4)) == "STOP + MOVE CLOSER"
+
+
+def test_low_confidence_runs_normal():
+    assert AdaptiveController().decide(q(True), d(0.1)) == "NORMAL SPEED"
+
+
+def test_missing_frame_stops():
+    assert AdaptiveController().decide(None, None) == "NO FRAME"
